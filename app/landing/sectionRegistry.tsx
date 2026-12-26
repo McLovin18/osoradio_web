@@ -18,6 +18,7 @@ import VideoSection, { VideoSectionProps } from "./sections/VideoSection";
 import QuickProductsSection, { QuickProductsSectionProps } from "./sections/QuickProductsSection";
 import TitleSubtitleSection, { TitleSubtitleSectionProps } from "./sections/TitleSubtitleSection";
 import VIPProductsSection, { VIPProductsSectionProps } from "./sections/VIPProductsSection";
+import InstagramSection, { InstagramSectionProps } from "./sections/InstagramSection";
 
 // Definición de props para cada sección
 export type SectionComponentProps = {
@@ -44,6 +45,7 @@ export const sectionRegistry: Record<string, ComponentType<any>> = {
   featuredCategories: FeaturedCategoriesSection,
   titleSubtitle: TitleSubtitleSection,
   vipProducts: VIPProductsSection,
+  instagram: InstagramSection,
 };
 
 // Eliminado fragmento duplicado

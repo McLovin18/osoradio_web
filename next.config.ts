@@ -48,6 +48,14 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "partner-it.ec",
       },
+      {
+        protocol: "https",
+        hostname: "*.behold.so",
+      },
+      {
+        protocol: "https",
+        hostname: "behold.so",
+      },
      ],
     formats: ["image/webp", "image/avif"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -92,10 +100,10 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "geolocation=(), microphone=(), camera=()",
           },
-          // Content Security Policy para permitir Firebase y Google Analytics
+          // Content Security Policy para permitir Firebase, Google Analytics y Behold (Instagram)
           {
             key: "Content-Security-Policy",
-            value: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://* blob:; worker-src 'self' blob:; frame-src 'self'; connect-src 'self' https://firestore.googleapis.com https://firebasestorage.googleapis.com https://www.google-analytics.com https://www.google.com https://identitytoolkit.googleapis.com https://firebase.googleapis.com https://securetoken.googleapis.com;",
+            value: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://* blob: https://w.behold.so; worker-src 'self' blob:; frame-src 'self'; connect-src 'self' https://firestore.googleapis.com https://firebasestorage.googleapis.com https://www.google-analytics.com https://www.google.com https://identitytoolkit.googleapis.com https://firebase.googleapis.com https://securetoken.googleapis.com https://feeds.behold.so https://w.behold.so;",
           },
           // Cache headers para mejor rendimiento
           {

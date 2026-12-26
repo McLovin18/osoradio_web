@@ -108,21 +108,66 @@ export default function Home() {
 
   const landingSections = useMemo(() => {
     const sections = landing?.sections ?? [];
-    const heroSection = landing?.hero
+    const hasMainHero = !!landing?.hero;
+
+    const heroSection = hasMainHero
       ? [
           {
             id: "landing-hero",
             type: "hero",
             props: landing.hero,
-            order: -1,
+            order: 0,
             hidden: false,
           } as LandingSection,
         ]
       : [];
 
-    return [...heroSection, ...sections]
-      .filter((section) => !section.hidden)
-      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    // Buscar la primera sección dinámica de tipo hero si no hay Hero principal
+    const firstDynamicHero = !hasMainHero
+      ? sections.find((s) => s.type === "hero" && !s.hidden)
+      : null;
+
+    // Separar las secciones: primera hero dinámica, resto
+    const otherSections = sections.filter((section) => !section.hidden && section.id !== firstDynamicHero?.id);
+
+    // Sección de Instagram
+    const instagramSection = {
+      id: "instagram-feed",
+      type: "instagram",
+      props: {
+        title: "Síguenos en Instagram",
+        feedId: process.env.NEXT_PUBLIC_BEHOLD_FEED_ID || "",
+        postsCount: 6,
+      },
+      order: hasMainHero ? 1 : (firstDynamicHero ? 1 : 0),
+      hidden: false,
+    } as LandingSection;
+
+    // Si hay Hero principal: Hero(0) → Instagram(1) → Secciones(2,3,4...)
+    // Si hay Hero dinámico: Hero dinámico(0) → Instagram(1) → Resto(2,3,4...)
+    // Si no hay Hero: Instagram(0) → Secciones(1,2,3...)
+    let allSections: LandingSection[] = [];
+
+    if (hasMainHero) {
+      allSections = [...heroSection, instagramSection];
+      otherSections.forEach((section, index) => {
+        allSections.push({ ...section, order: 2 + index });
+      });
+    } else if (firstDynamicHero) {
+      allSections = [{ ...firstDynamicHero, order: 0 }, instagramSection];
+      otherSections.forEach((section, index) => {
+        allSections.push({ ...section, order: 2 + index });
+      });
+    } else {
+      allSections = [instagramSection];
+      otherSections.forEach((section, index) => {
+        allSections.push({ ...section, order: 1 + index });
+      });
+    }
+
+    console.log("Orden de secciones:", allSections.map(s => ({ id: s.id, type: s.type, order: s.order })));
+
+    return allSections.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   }, [landing]);
 
   const renderedSections = useMemo(() => {
